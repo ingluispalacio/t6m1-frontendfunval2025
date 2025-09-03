@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuenta Bancaria</title>
+    <link rel="stylesheet" href="./css/output.css" />
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    
+    <header class="bg-cyan-600 text-white p-4 shadow-md">
+      <h1 class="text-xl font-bold text-center">Gestión de Cuenta Bancaria</h1>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-8 p-6 bg-white rounded-lg shadow-md">
+      <section class="mb-6">
+        <h2 class="text-lg font-semibold mb-2">Saldo actual</h2>
+        <div id="totalBalance" class="text-2xl font-bold text-green-600">$0.00</div>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-lg font-semibold mb-4">Registrar movimiento</h2>
+        <form
+          class="flex flex-col md:flex-row items-center gap-4"
+        >
+          
+          <input
+            type="number"
+            id="amount"
+            value="0"
+            class="rounded-md p-2 flex-1 outline-none focus:ring-2 focus:ring-cyan-600"
+            placeholder="Ingrese monto"
+            required
+          />
+
+          <select id="type" class="rounded-md p-2">
+            <option value="deposit">Depósito</option>
+            <option value="withdraw">Retiro</option>
+          </select>
+
+          <button
+            type="submit"
+            class="bg-cyan-600 text-white px-4 py-2 rounded-md hover:bg-cyan-700 cursor-pointer"
+          >
+            Registrar
+          </button>
+        </form>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold mb-4">Historial de movimientos</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-gray-300 text-sm">
+            <thead class="bg-gray-200">
+              <tr>
+                <th class="border border-gray-300 px-4 py-2 text-left">
+                  Fecha
+                </th>
+                <th class="border border-gray-300 px-4 py-2 text-left">Tipo</th>
+                <th class="border border-gray-300 px-4 py-2 text-right">
+                  Monto
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tbodyMovement"></tbody>
+            <tfoot id="tfootMovement"></tfoot>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
